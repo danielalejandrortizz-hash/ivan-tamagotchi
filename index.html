@@ -11,40 +11,46 @@
 <div class="screen-top"><strong>IVAN</strong><span id="stage">BEBÉ · NIVEL 1</span></div>
 <div class="stats"><div class="stat"><label>HAMBRE</label><div class="track"><div class="fill h" id="hunger" style="width:78%"></div></div></div><div class="stat"><label>ÁNIMO</label><div class="track"><div class="fill f" id="happy" style="width:82%"></div></div></div><div class="stat"><label>ENERGÍA</label><div class="track"><div class="fill e" id="energy" style="width:75%"></div></div></div><div class="stat"><label>HIGIENE</label><div class="track"><div class="fill c" id="clean" style="width:88%"></div></div></div><div class="meta" id="meta">EDAD 0H · 0 XP</div></div>
 <div class="scene"><div class="sun"></div><div class="cloud"></div><div class="hill one"></div><div class="hill two"></div><div class="speech" id="speech">¡Hola, humano!</div><div class="shadow"></div>
-<svg class="pet" id="pet" viewBox="0 0 224 190" role="img" aria-label="Ivan, una pequeña criatura vegetal">
+<svg class="pet" id="pet" viewBox="0 0 224 190" role="img" aria-label="Ivan, una criatura extraterrestre traviesa">
 <defs>
- <linearGradient id="bodyGreen" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#b7e49b"/><stop offset=".58" stop-color="#8fc879"/><stop offset="1" stop-color="#6eaa69"/></linearGradient>
- <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#f0e8d5"/></linearGradient>
+ <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d6ff4f"/><stop offset=".48" stop-color="#a6d936"/><stop offset="1" stop-color="#5e8e31"/></linearGradient>
+ <linearGradient id="faceplate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#303b37"/><stop offset="1" stop-color="#111c1b"/></linearGradient>
+ <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffbd62"/><stop offset="1" stop-color="#ed7547"/></linearGradient>
 </defs>
-<!-- one little sprout: Ivan's unmistakable silhouette -->
-<path d="M111 51C101 37 99 23 106 12C119 17 126 27 121 43C134 32 147 31 157 37C149 51 134 57 119 53" fill="#78b76c" stroke="#477f55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M109 45Q116 34 119 22" fill="none" stroke="#c7e7a9" stroke-width="2.4" stroke-linecap="round"/>
-<!-- little arms tucked into the body -->
-<path d="M65 111Q48 111 47 127Q47 137 60 137L73 130" fill="#8fc879" stroke="#477f55" stroke-width="3.2" stroke-linejoin="round"/>
-<path d="M158 112Q176 108 179 122Q181 133 166 138L153 130" fill="#8fc879" stroke="#477f55" stroke-width="3.2" stroke-linejoin="round"/>
-<!-- feet -->
-<path d="M81 151Q70 160 76 168Q82 175 99 168L106 157M137 157L144 168Q158 175 165 167Q170 159 157 150" fill="#6fae69" stroke="#477f55" stroke-width="3.2" stroke-linecap="round"/>
-<!-- body: deliberately soft pear-shaped, not a perfect capsule -->
-<path d="M111 49C82 47 65 67 64 99C62 129 73 153 94 160C108 165 133 164 147 156C167 145 171 122 165 91C160 63 139 48 111 49Z" fill="url(#bodyGreen)" stroke="#477f55" stroke-width="3.4" stroke-linejoin="round"/>
-<!-- tiny organic flecks -->
-<path d="M79 91q4-5 8 0M151 79q3-4 6 0" fill="none" stroke="#d7edbd" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
-<circle cx="82" cy="111" r="2.2" fill="#6b9f5d" opacity=".55"/>
-<circle cx="148" cy="119" r="1.8" fill="#6b9f5d" opacity=".55"/>
-<!-- warm face patch -->
-<path d="M81 91C84 78 99 72 114 73C132 73 145 82 146 99C148 116 135 130 114 131C93 132 78 117 81 91Z" fill="url(#belly)" stroke="#d7e3c9" stroke-width="1.8"/>
+<!-- antenna / asymmetric ear fins -->
+<path d="M91 59Q68 35 79 13Q101 20 111 49L104 65Z" fill="#26352e" stroke="#111c19" stroke-width="4" stroke-linejoin="round"/>
+<path d="M82 21Q94 29 99 47" fill="none" stroke="#d6ff4f" stroke-width="4" stroke-linecap="round"/>
+<path d="M145 58Q163 34 184 40Q179 62 157 76Z" fill="url(#horn)" stroke="#111c19" stroke-width="4" stroke-linejoin="round"/>
+<path d="M170 46l-12 17" stroke="#ffe0a2" stroke-width="3" stroke-linecap="round"/>
+<!-- little feet -->
+<path d="M79 146Q65 153 67 166Q68 176 91 172L104 158M137 158L151 172Q173 177 178 165Q181 154 159 145" fill="#273630" stroke="#111c19" stroke-width="4" stroke-linejoin="round"/>
+<!-- tail with graphic tip -->
+<path d="M158 129Q186 132 190 151Q193 164 180 167Q174 157 178 151Q167 146 154 149" fill="#26352e" stroke="#111c19" stroke-width="4" stroke-linejoin="round"/>
+<path d="M181 155l11-6-2 14Z" fill="#ff9b50"/>
+<!-- body silhouette, deliberately angular / off balance -->
+<path d="M111 43Q143 39 161 66L171 103Q177 133 153 151Q133 166 100 160Q66 156 57 128Q47 100 64 72Q81 47 111 43Z" fill="url(#shell)" stroke="#111c19" stroke-width="5" stroke-linejoin="round"/>
+<!-- armor-like side plate -->
+<path d="M148 68Q164 87 160 112L147 137L139 111Z" fill="#6d9e36" stroke="#34512b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M68 104Q54 111 54 128Q55 140 70 141L83 126Z" fill="#a2d83d" stroke="#111c19" stroke-width="4" stroke-linejoin="round"/>
+<!-- face mask -->
+<path d="M78 77Q111 60 145 79L151 111Q144 133 114 137Q84 134 72 114Z" fill="url(#faceplate)" stroke="#111c19" stroke-width="3.5" stroke-linejoin="round"/>
+<!-- eyes: sharp, uneven, expressive -->
 <g id="eyes">
- <ellipse cx="101" cy="99" rx="3.8" ry="5.6" fill="#294638"/>
- <ellipse cx="128" cy="99" rx="3.8" ry="5.6" fill="#294638"/>
- <circle cx="102.2" cy="97.2" r="1.25" fill="#fffdf3"/>
- <circle cx="129.2" cy="97.2" r="1.25" fill="#fffdf3"/>
+ <path d="M86 96Q96 84 108 94L105 105Q94 110 86 96Z" fill="#f3ffdc"/>
+ <path d="M119 93Q133 82 141 94L132 105Q123 105 119 93Z" fill="#d6ff4f"/>
+ <circle cx="99" cy="98" r="3.4" fill="#111c19"/>
+ <circle cx="131" cy="95" r="3.4" fill="#111c19"/>
 </g>
-<g id="closedEyes" opacity="0"><path d="M94 101q7 5 14 0M121 101q7 5 14 0" fill="none" stroke="#294638" stroke-width="2.6" stroke-linecap="round"/></g>
-<path d="M88 110q5 3 9 0M134 110q5 3 9 0" fill="none" stroke="#e8a4a0" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
-<path id="mouth" d="M110 112q4 5 8 0" fill="none" stroke="#46634a" stroke-width="2.1" stroke-linecap="round"/>
-<!-- tiny seed mark on the chest -->
-<path d="M114 143q-7-8-10 0q4 8 10 5q7 3 10-5q-4-8-10 0Z" fill="#d9e8b6" opacity=".85"/>
-<g id="crown" opacity="0"><path d="M95 52l5-15 12 11 11-13 9 17" fill="#e9bd67" stroke="#8e7547" stroke-width="2" stroke-linejoin="round"/><circle cx="112" cy="43" r="2.5" fill="#fff2c9"/></g>
-<g id="zzz" opacity="0" fill="#5b927b" font-family="monospace" font-weight="bold"><text x="164" y="65">Z</text><text x="179" y="48" font-size="12">z</text></g>
+<g id="closedEyes" opacity="0"><path d="M87 100l17-2M121 96l16-3" stroke="#d6ff4f" stroke-width="3.5" stroke-linecap="round"/></g>
+<!-- crooked grin and one fang -->
+<path id="mouth" d="M101 117Q116 126 137 111" fill="none" stroke="#d6ff4f" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M126 119l4-9 5 7Z" fill="#f6f1dc"/>
+<!-- cheek vents / identity marks -->
+<path d="M77 119l-8 5M82 124l-7 5M148 119l7 3" stroke="#f08c56" stroke-width="3" stroke-linecap="round"/>
+<!-- small forehead mark -->
+<path d="M111 72l5-9 5 9-5 5Z" fill="#ff9b50"/>
+<g id="crown" opacity="0"><path d="M92 48l6-17 13 12 12-16 11 22" fill="#ffb45c" stroke="#111c19" stroke-width="3" stroke-linejoin="round"/><circle cx="112" cy="39" r="3" fill="#fff0c8"/></g>
+<g id="zzz" opacity="0" fill="#d6ff4f" font-family="monospace" font-weight="bold"><text x="169" y="69">Z</text><text x="184" y="51" font-size="12">z</text></g>
 </svg></div>
 <div class="needs"><div class="need">♥ <i><b id="health" style="width:100%;background:#e89cac"></b></i></div><div class="need">✦ <i><b id="xpbar" style="width:0%;background:#b4a1df"></b></i></div></div>
 <div class="dock"><button onclick="act('feed')" aria-label="Dar comida"><span class="ico">♧</span><small>COMER</small></button><button onclick="act('play')" aria-label="Jugar"><span class="ico">✧</span><small>JUGAR</small></button><button onclick="act('clean')" aria-label="Limpiar"><span class="ico">✿</span><small>DUCHA</small></button><button onclick="act('sleep')" aria-label="Dormir"><span class="ico">☾</span><small id="sleepLabel">SUEÑO</small></button></div><div class="message" id="message">Me alegra verte por aquí.</div></div><div class="speaker"></div></div></div></div>
