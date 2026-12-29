@@ -3,7 +3,7 @@
 #include "config.h"
 
 static Preferences prefs;
-static uint8_t clampStat(int v){return (uint8_t)constrain(v,0,100);}
+static uint8_t clampStat(int v){return (uint8_t)constrain(v,0,100);}\nstatic uint32_t maxOne(uint32_t v){return v==0?1:v;}
 static void awardXP(Pet &p,uint8_t amount){
   uint16_t total=(uint16_t)p.xp+amount;
   while(total>=40 && p.evolution<2){total-=40;p.evolution++;}
@@ -19,7 +19,7 @@ void loadPet(Pet &p){
   prefs.end();
   p.hunger=clampStat(p.hunger);p.happiness=clampStat(p.happiness);
   p.energy=clampStat(p.energy);p.hygiene=clampStat(p.hygiene);
-  p.health=clampStat(p.health);p.evolution=min<uint8_t>(p.evolution,2);
+  p.health=clampStat(p.health);if(p.evolution>2)p.evolution=2;
 }
 void savePet(const Pet &p){
   prefs.begin("ivan-pet",false);
@@ -56,7 +56,7 @@ void updatePet(Pet &p){
     p.health=clampStat((int)p.health-(int)max<uint32_t>(1,minutes/8));
     p.happiness=clampStat((int)p.happiness-1);
   } else if(p.hunger>65 && p.hygiene>60 && p.energy>45){
-    p.health=clampStat((int)p.health+(int)max<uint32_t>(1,minutes/12));
+    p.healthRemainder+=minutes;\n    uint32_t gain=p.healthRemainder/12; p.healthRemainder%=12;\n    p.health=clampStat((int)p.health+(int)gain);
   }
   if(p.evolution==0 && p.ageMinutes>=180)p.evolution=1;
   if(p.evolution==1 && p.ageMinutes>=720)p.evolution=2;
