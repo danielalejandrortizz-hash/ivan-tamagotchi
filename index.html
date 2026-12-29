@@ -11,8 +11,41 @@
 <div class="screen-top"><strong>IVAN</strong><span id="stage">BEBÉ · NIVEL 1</span></div>
 <div class="stats"><div class="stat"><label>HAMBRE</label><div class="track"><div class="fill h" id="hunger" style="width:78%"></div></div></div><div class="stat"><label>ÁNIMO</label><div class="track"><div class="fill f" id="happy" style="width:82%"></div></div></div><div class="stat"><label>ENERGÍA</label><div class="track"><div class="fill e" id="energy" style="width:75%"></div></div></div><div class="stat"><label>HIGIENE</label><div class="track"><div class="fill c" id="clean" style="width:88%"></div></div></div><div class="meta" id="meta">EDAD 0H · 0 XP</div></div>
 <div class="scene"><div class="sun"></div><div class="cloud"></div><div class="hill one"></div><div class="hill two"></div><div class="speech" id="speech">¡Hola, humano!</div><div class="shadow"></div>
-<svg class="pet" id="pet" viewBox="0 0 224 190" aria-label="Ivan, mascota verde con cara blanca y mejillas rosas"><defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9f4c9"/><stop offset=".48" stop-color="#62cf94"/><stop offset="1" stop-color="#329b76"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8f4eb"/></linearGradient></defs>
-<path d="M75 58Q48 18 70 27Q88 32 99 53M149 58Q176 18 154 27Q136 32 125 53" fill="url(#skin)" stroke="#328c69" stroke-width="2"/><rect x="72" y="43" width="80" height="112" rx="31" fill="url(#skin)" stroke="#328c69" stroke-width="2"/><path d="M81 53Q90 46 99 53" fill="none" stroke="#eaffef" stroke-width="4" stroke-linecap="round" opacity=".65"/><rect x="83" y="73" width="58" height="48" rx="17" fill="url(#face)"/><g id="eyes"><ellipse cx="99" cy="94" rx="6" ry="7.5" fill="#18332e"/><ellipse cx="125" cy="94" rx="6" ry="7.5" fill="#18332e"/><circle cx="101" cy="91.5" r="2.2" fill="#fff"/><circle cx="127" cy="91.5" r="2.2" fill="#fff"/></g><g id="closedEyes" opacity="0"><path d="M91 96q8 6 16 0M117 96q8 6 16 0" fill="none" stroke="#18332e" stroke-width="2.5" stroke-linecap="round"/></g><ellipse cx="86" cy="112" rx="7" ry="4.5" fill="#ef9caf"/><ellipse cx="138" cy="112" rx="7" ry="4.5" fill="#ef9caf"/><path id="mouth" d="M105 110q7 8 14 0" fill="none" stroke="#31564a" stroke-width="2" stroke-linecap="round"/><g id="crown" opacity="0"><path d="M96 45l6-22 10 16 10-17 7 23" fill="#f3c86e" stroke="#fff0b0" stroke-width="2" stroke-linejoin="round"/><circle cx="112" cy="34" r="3" fill="#fff"/></g><g id="zzz" opacity="0" fill="#5b927b" font-family="monospace" font-weight="bold"><text x="158" y="56">Z</text><text x="173" y="40" font-size="12">z</text></g></svg></div>
+<svg class="pet" id="pet" viewBox="0 0 224 190" role="img" aria-label="Ivan, una pequeña criatura vegetal">
+<defs>
+ <linearGradient id="bodyGreen" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#b7e49b"/><stop offset=".58" stop-color="#8fc879"/><stop offset="1" stop-color="#6eaa69"/></linearGradient>
+ <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#f0e8d5"/></linearGradient>
+</defs>
+<!-- one little sprout: Ivan's unmistakable silhouette -->
+<path d="M111 51C101 37 99 23 106 12C119 17 126 27 121 43C134 32 147 31 157 37C149 51 134 57 119 53" fill="#78b76c" stroke="#477f55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M109 45Q116 34 119 22" fill="none" stroke="#c7e7a9" stroke-width="2.4" stroke-linecap="round"/>
+<!-- little arms tucked into the body -->
+<path d="M65 111Q48 111 47 127Q47 137 60 137L73 130" fill="#8fc879" stroke="#477f55" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M158 112Q176 108 179 122Q181 133 166 138L153 130" fill="#8fc879" stroke="#477f55" stroke-width="3.2" stroke-linejoin="round"/>
+<!-- feet -->
+<path d="M81 151Q70 160 76 168Q82 175 99 168L106 157M137 157L144 168Q158 175 165 167Q170 159 157 150" fill="#6fae69" stroke="#477f55" stroke-width="3.2" stroke-linecap="round"/>
+<!-- body: deliberately soft pear-shaped, not a perfect capsule -->
+<path d="M111 49C82 47 65 67 64 99C62 129 73 153 94 160C108 165 133 164 147 156C167 145 171 122 165 91C160 63 139 48 111 49Z" fill="url(#bodyGreen)" stroke="#477f55" stroke-width="3.4" stroke-linejoin="round"/>
+<!-- tiny organic flecks -->
+<path d="M79 91q4-5 8 0M151 79q3-4 6 0" fill="none" stroke="#d7edbd" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+<circle cx="82" cy="111" r="2.2" fill="#6b9f5d" opacity=".55"/>
+<circle cx="148" cy="119" r="1.8" fill="#6b9f5d" opacity=".55"/>
+<!-- warm face patch -->
+<path d="M81 91C84 78 99 72 114 73C132 73 145 82 146 99C148 116 135 130 114 131C93 132 78 117 81 91Z" fill="url(#belly)" stroke="#d7e3c9" stroke-width="1.8"/>
+<g id="eyes">
+ <ellipse cx="101" cy="99" rx="3.8" ry="5.6" fill="#294638"/>
+ <ellipse cx="128" cy="99" rx="3.8" ry="5.6" fill="#294638"/>
+ <circle cx="102.2" cy="97.2" r="1.25" fill="#fffdf3"/>
+ <circle cx="129.2" cy="97.2" r="1.25" fill="#fffdf3"/>
+</g>
+<g id="closedEyes" opacity="0"><path d="M94 101q7 5 14 0M121 101q7 5 14 0" fill="none" stroke="#294638" stroke-width="2.6" stroke-linecap="round"/></g>
+<path d="M88 110q5 3 9 0M134 110q5 3 9 0" fill="none" stroke="#e8a4a0" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+<path id="mouth" d="M110 112q4 5 8 0" fill="none" stroke="#46634a" stroke-width="2.1" stroke-linecap="round"/>
+<!-- tiny seed mark on the chest -->
+<path d="M114 143q-7-8-10 0q4 8 10 5q7 3 10-5q-4-8-10 0Z" fill="#d9e8b6" opacity=".85"/>
+<g id="crown" opacity="0"><path d="M95 52l5-15 12 11 11-13 9 17" fill="#e9bd67" stroke="#8e7547" stroke-width="2" stroke-linejoin="round"/><circle cx="112" cy="43" r="2.5" fill="#fff2c9"/></g>
+<g id="zzz" opacity="0" fill="#5b927b" font-family="monospace" font-weight="bold"><text x="164" y="65">Z</text><text x="179" y="48" font-size="12">z</text></g>
+</svg></div>
 <div class="needs"><div class="need">♥ <i><b id="health" style="width:100%;background:#e89cac"></b></i></div><div class="need">✦ <i><b id="xpbar" style="width:0%;background:#b4a1df"></b></i></div></div>
 <div class="dock"><button onclick="act('feed')" aria-label="Dar comida"><span class="ico">♧</span><small>COMER</small></button><button onclick="act('play')" aria-label="Jugar"><span class="ico">✧</span><small>JUGAR</small></button><button onclick="act('clean')" aria-label="Limpiar"><span class="ico">✿</span><small>DUCHA</small></button><button onclick="act('sleep')" aria-label="Dormir"><span class="ico">☾</span><small id="sleepLabel">SUEÑO</small></button></div><div class="message" id="message">Me alegra verte por aquí.</div></div><div class="speaker"></div></div></div></div>
 <footer class="footer"><span>IVAN TAMAGOTCHI</span><button onclick="resetPet()">↻ REINICIAR SIMULACIÓN</button><span>PREVISUALIZACIÓN INTERACTIVA</span></footer></main>
