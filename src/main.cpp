@@ -119,57 +119,35 @@ void drawHud() {
   hudDirty=false;
 }
 void drawPetFrame() {
-  const uint32_t now=millis();
   Mood mood=currentMood();
-  float target=(mood==Mood::Happy)?-2.0f:(mood==Mood::Angry?2.5f:0.0f);
-  motion.tilt += (target-motion.tilt)*0.16f;
-  float bobTarget=(mood==Mood::Sleep)?-1.0f:((mood==Mood::Play||mood==Mood::Happy)?-7.0f:0.0f);
-  motion.velocity+=(bobTarget-motion.bob)*0.20f;
-  motion.velocity*=0.72f;
-  motion.bob+=motion.velocity;
+  float target=(mood==Mood::Happy)?-1.0f:(mood==Mood::Angry?2.0f:0.0f);
+  motion.tilt+=(target-motion.tilt)*0.10f;
+  float bobTarget=(mood==Mood::Sleep)?-1.0f:((mood==Mood::Play||mood==Mood::Happy)?-4.0f:0.0f);
+  motion.velocity+=(bobTarget-motion.bob)*0.12f;motion.velocity*=0.78f;motion.bob+=motion.velocity;
   petSprite.fillSprite(C_SCENE);
-  int bob=(int)motion.bob;
-  uint16_t body=ivan.evolution==0?C_MINT:(ivan.evolution==1?C_BODY:C_STAR);
-  if(mood==Mood::Sick) body=mix565(body,C_SICK,100);
-  if(mood==Mood::Sleep) body=mix565(body,C_LILAC,80);
-  int cx=60, cy=78+bob;
-  // Ground shadow and body silhouette.
-  petSprite.fillEllipse(cx,116,34,5,C_SHADOW);
-  petSprite.fillRoundRect(cx-34,cy-24,68,64,25,body);
-  petSprite.fillCircle(cx-27,cy-20,12,body);
-  petSprite.fillCircle(cx+27,cy-20,12,body);
-  // Face mask.
-  petSprite.fillRoundRect(cx-24,cy-5,48,34,14,C_FACE);
-  bool eyesClosed=(mood==Mood::Sleep)||motion.blink;
-  if(eyesClosed) {
-    petSprite.drawLine(cx-15,cy+9,cx-7,cy+9,C_INK);
-    petSprite.drawLine(cx+7,cy+9,cx+15,cy+9,C_INK);
-  } else {
-    int eyeH=(mood==Mood::Angry)?4:7;
-    petSprite.fillRoundRect(cx-16,cy+2,9,eyeH,4,C_INK);
-    petSprite.fillRoundRect(cx+7,cy+2,9,eyeH,4,C_INK);
-    petSprite.fillCircle(cx-13,cy+4,2,TFT_WHITE);
-    petSprite.fillCircle(cx+10,cy+4,2,TFT_WHITE);
-  }
-  petSprite.fillCircle(cx-20,cy+19,4,C_CHEEK);
-  petSprite.fillCircle(cx+20,cy+19,4,C_CHEEK);
-  if(mood==Mood::Angry) {
-    petSprite.drawLine(cx-17,cy-2,cx-7,cy+1,C_INK);
-    petSprite.drawLine(cx+7,cy+1,cx+17,cy-2,C_INK);
-  }
-  if(mood==Mood::Sick) {
-    petSprite.drawCircle(cx+28,cy-27,3,C_BLUE);
-    petSprite.drawCircle(cx+34,cy-34,2,C_BLUE);
-  }
-  if(mood==Mood::Sleep) {
-    petSprite.setTextColor(C_LILAC,C_SCENE);
-    petSprite.drawString("z",cx+34,cy-38,2);
-    petSprite.drawString("z",cx+43,cy-49,1);
-  }
-  if(ivan.evolution>=2) {
-    petSprite.fillTriangle(cx-10,cy-28,cx,cy-44,cx+10,cy-28,C_SUN);
-    petSprite.drawCircle(cx,cy-33,9,C_SUN);
-  }
+  int y=(int)motion.bob;
+  uint16_t shell=ivan.evolution==0?0x8D6D:(ivan.evolution==1?0x6EEC:0xFEA0);
+  if(mood==Mood::Sick)shell=mix565(shell,C_SICK,100);
+  if(mood==Mood::Sleep)shell=mix565(shell,C_LILAC,65);
+  petSprite.fillEllipse(60,112,29,5,C_SHADOW);
+  petSprite.fillTriangle(36,39+y,17,17+y,43,27+y,0xC2A5);
+  petSprite.fillTriangle(82,37+y,103,19+y,96,48+y,0xC2A5);
+  petSprite.drawLine(23,23+y,36,39+y,C_INK);petSprite.drawLine(96,24+y,87,42+y,C_INK);
+  petSprite.fillTriangle(31,83+y,8,98+y,30,111+y,0x536B);
+  petSprite.fillTriangle(88,83+y,111,93+y,91,112+y,0x536B);
+  petSprite.fillRoundRect(29,35+y,63,76,19,shell);
+  petSprite.fillTriangle(31,55+y,17,86+y,38,78+y,0x9BA4);
+  petSprite.fillTriangle(82,49+y,99,69+y,88,84+y,0x4C60);
+  petSprite.fillRoundRect(39,59+y,47,38,10,C_INK);
+  bool shut=(mood==Mood::Sleep)||motion.blink;
+  if(shut){petSprite.drawLine(47,73+y,56,71+y,C_TEXT);petSprite.drawLine(67,72+y,78,69+y,C_TEXT);}
+  else{petSprite.fillTriangle(44,68+y,57,63+y,57,77+y,C_TEXT);petSprite.fillTriangle(66,66+y,79,61+y,78,75+y,C_TEXT);petSprite.fillCircle(52,70+y,2,C_INK);petSprite.fillCircle(73,68+y,2,C_INK);}
+  petSprite.drawLine(56,88+y,63,91+y,C_SUN);petSprite.drawLine(63,91+y,73,86+y,C_SUN);
+  petSprite.drawLine(34,91+y,28,97+y,C_PEACH);petSprite.drawLine(84,91+y,91,94+y,C_PEACH);
+  petSprite.fillTriangle(44,108+y,39,120+y,52,115+y,C_INK);petSprite.fillTriangle(72,108+y,78,119+y,85,113+y,C_INK);
+  petSprite.fillTriangle(88,98+y,108,108+y,91,111+y,C_PEACH);
+  if(mood==Mood::Sleep){petSprite.setTextColor(C_LILAC,C_SCENE);petSprite.drawString("z",99,28+y,2);}
+  if(ivan.evolution>=2){petSprite.fillTriangle(47,36+y,59,20+y,69,37+y,C_SUN);petSprite.drawLine(49,39+y,69,39+y,C_SUN);}
   petSprite.pushSprite(PET_X,PET_Y);
 }
 void handleAction(Action action) {
@@ -216,6 +194,7 @@ void setup() {
   updatePet(ivan);
   petSprite.setColorDepth(16);
   bool spriteOK=petSprite.createSprite(PET_W,PET_H);
+  spriteReady=spriteOK;
   if(!spriteOK) Serial.println("WARN: sin RAM para sprite; se usara render directo");
   motion.nextBlink=millis()+2400;
   drawBackground(); drawHud(); if(spriteReady) drawPetFrame();
