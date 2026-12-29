@@ -24,7 +24,7 @@ struct Motion {
 };
 Motion motion;
 uint32_t lastFrame=0, lastHud=0, lastSave=0, lastTouch=0;
-bool baseDirty=true, hudDirty=true;
+bool baseDirty=true, hudDirty=true, spriteReady=false;
 char toast[32]="HOLA, SOY IVAN";
 uint32_t toastUntil=0;
 
@@ -218,7 +218,7 @@ void setup() {
   bool spriteOK=petSprite.createSprite(PET_W,PET_H);
   if(!spriteOK) Serial.println("WARN: sin RAM para sprite; se usara render directo");
   motion.nextBlink=millis()+2400;
-  drawBackground(); drawHud(); drawPetFrame();
+  drawBackground(); drawHud(); if(spriteReady) drawPetFrame();
   lastFrame=lastHud=lastSave=millis();
 }
 void loop() {
@@ -232,7 +232,7 @@ void loop() {
   }
   if(now-lastFrame>=FRAME_MS) {
     lastFrame=now;
-    if(petSprite.created()) drawPetFrame();
+    if(spriteReady) drawPetFrame();
     else { /* Low-memory fallback: no full-screen redraw; sprite allocation is preferred. */ }
   }
   if(hudDirty || now-lastHud>=HUD_MS) {
