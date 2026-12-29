@@ -31,24 +31,27 @@ void drawPet() {
   int bob = (millis()/450)%2 ? 2 : 0;
   uint16_t body = ivan.evolution == 0 ? 0x5DDF : (ivan.evolution == 1 ? 0x7F6D : 0xFC8E);
   if (ivan.sleeping) body = 0x7BFF;
-  // Sombra y cuerpo estilo mascota alienígena.
-  tft.fillEllipse(120,210,48,7,0x0861);
-  tft.fillRoundRect(78,145+bob,84,64,28,body);
-  tft.fillCircle(91,157+bob,12,body); tft.fillCircle(149,157+bob,12,body);
-  tft.fillRoundRect(92,163+bob,56,34,15,0xFFFF);
+  tft.fillEllipse(120,210,42,6,0x0861);
+  tft.fillRoundRect(82,145+bob,76,62,25,body);
+  tft.fillCircle(94,157+bob,10,body);
+  tft.fillCircle(146,157+bob,10,body);
+  tft.fillRoundRect(94,163+bob,52,34,14,TFT_WHITE);
   if (ivan.sleeping) {
-    tft.drawLine(102,178+bob,113,128+bob,0x1020);
-    tft.drawLine(127,128+bob,138,128+bob,0x1020);
-    tft.setTextColor(COLOR_ACCENT,COLOR_BG); tft.drawString("Z z",157,140,2);
+    tft.drawLine(103,178+bob,114,178+bob,0x1020);
+    tft.drawLine(126,178+bob,137,178+bob,0x1020);
+    tft.setTextColor(COLOR_ACCENT,COLOR_BG); tft.drawString("Z z",163,145,2);
   } else {
-    tft.fillCircle(108,1128+bob,5,0x1020); tft.fillCircle(132,127+bob,5,0x1020);
-    tft.fillCircle(109,175+bob,2,0xFFFF); tft.fillCircle(133,125+bob,2,0xFFFF);
+    tft.fillCircle(108,177+bob,5,0x1020);
+    tft.fillCircle(132,177+bob,5,0x1020);
+    tft.fillCircle(109,175+bob,2,TFT_WHITE);
+    tft.fillCircle(133,175+bob,2,TFT_WHITE);
     tft.drawArc(120,187+bob,9,7,20,160,0x1020,0x1020,true);
   }
-  tft.fillCircle(85,189+bob,5,COLOR_PINK); tft.fillCircle(155,139+bob,5,COLOR_PINK);
+  tft.fillCircle(89,188+bob,5,COLOR_PINK);
+  tft.fillCircle(151,188+bob,5,COLOR_PINK);
   if (ivan.evolution == 2) {
-    tft.fillTriangle(111,146+bob,120,77+bob,129,95+bob,COLOR_YELLOW);
-    tft.drawCircle(120,136+bob,14,COLOR_YELLOW);
+    tft.fillTriangle(111,148+bob,120,128+bob,129,148+bob,COLOR_YELLOW);
+    tft.drawCircle(120,140+bob,14,COLOR_YELLOW);
   }
 }
 void drawUI() {
