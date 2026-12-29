@@ -7,7 +7,7 @@ static uint8_t clampStat(int v){return (uint8_t)constrain(v,0,100);}\nstatic uin
 static void awardXP(Pet &p,uint8_t amount){
   uint16_t total=(uint16_t)p.xp+amount;
   while(total>=40 && p.evolution<2){total-=40;p.evolution++;}
-  p.xp=(uint8_t)min<uint16_t>(total,255);
+  p.xp=(uint8_t)(total>255?255:total);
 }
 void loadPet(Pet &p){
   prefs.begin("ivan-pet",true);
