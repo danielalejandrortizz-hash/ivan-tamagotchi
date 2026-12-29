@@ -6,6 +6,7 @@ struct Pet {
   uint8_t evolution=0, xp=0;
   uint32_t ageMinutes=0, lastTick=0;
   uint32_t hungerRemainder=0, hygieneRemainder=0, energyRemainder=0, moodRemainder=0, healthRemainder=0;
+  uint32_t feedReadyAt=0, playReadyAt=0, cleanReadyAt=0;
   bool sleeping=false;
 };
 enum class Action { Feed, Play, Clean, Sleep, Wake, Game };
